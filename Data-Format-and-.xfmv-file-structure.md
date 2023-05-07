@@ -54,12 +54,33 @@ The `Function` has four data fields at the Fourth level, `IDNr`, `FunctionType`,
 The `Function` has eight attributes that are contained within the `Function` opening tag, such as `fnStyle` and `color`. In general, attributes describe properties and data is more results orientated. Explanations for the fields and attributes follows.
 
 ### Fields
-`<IDNr>`         Number  
-`<FunctionType>` Type  
-`<IDName>`       Name  
-`<Description>`  Description   
+`<IDNr>        ` An index number for the Function. Sequential, beginning with zero  
+`<FunctionType>` The type of Function as determined by the application. Valid values are:  
+`                  ` 0 (Foreground), 1 (Variable foreground) , 2 (Background)  
+`<IDName>      ` The name of the Function as entered  
+`<Description> ` The description of the Function as entered
 
-
+### Attributes
+`fnStyle  ` Indicates the model rendering style:  
+`             ` 0 (Traditional), 1 (Modern), 2 (Floating), and so on, as may be defined by the applications render options.  
+`style    ` The selected pre-set colour of the Funciton:  
+white, blue, green, grey, red, yellow, purple, custom  
+`color    ` If the style is ‘custom’ then this is used to store the custom colour value.  
+`fnType   ` The variability type. Valid values are:  
+`             ` 0 (undefined)  
+`             ` 1 (Technological)  
+`             ` 2 (Human)  
+`             ` 3 (Organisational)  
+`x` and `y` These are the x,y coordinates for positioning the Function within the model space  
+`Tp       ` The potential output variability with respect to time:  
+`             ` 0 (Too early)  
+`             ` 1 (On time)  
+`             ` 2 (Too late)  
+`             ` 3 (Not at all)  
+`Pp       ` The potential output variability with respect to precision:  
+`             ` 0 (Precise)  
+`             ` 1 (Acceptable)  
+`             ` 2 (Imprecise)  
 
 ## Controls, Inputs, Outputs, Preconditions, Resources, Times
 ## Aspects
