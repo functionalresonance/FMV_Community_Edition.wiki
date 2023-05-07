@@ -51,7 +51,15 @@ The third level `Function` is contained within a second level `Functions` sectio
 
 The `Function` has four data fields at the Fourth level, `IDNr`, `FunctionType`, `IDName` and `Description`. The data for these fields is contained between the opening and closing tags of the field, for example, the data for `<IDNr>0</IDNr>` is `0`.
 
-The `Function` has eight attributes that are contained within the `Function` opening tag, such as `fnStyle` and `color`. The application references fields and attributes in different ways but there are no strict rules why data should be in one over the other. In general attributes describe properties and data is more results orientated.
+The `Function` has eight attributes that are contained within the `Function` opening tag, such as `fnStyle` and `color`. In general, attributes describe properties and data is more results orientated. Explanations for the fields and attributes follows.
+
+### Fields
+`<IDNr>`         Number
+`<FunctionType>` Type
+`<IDName>`       Name
+`<Description>`  Description 
+
+
 
 ## Controls, Inputs, Outputs, Preconditions, Resources, Times
 ## Aspects
