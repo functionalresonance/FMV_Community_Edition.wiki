@@ -31,6 +31,19 @@ The XML structure has four hierarchical levels:
 4. The fourth level contains data specific to the elements within each section and is described in more detail in the following sections.
 
 ## Functions
+To explain the XML structure and terminology used in the following sections, consider a single Function example from the sample data:  
+```
+<Functions>  
+   <Function fnStyle="0" Tp="1" Pp="0" x="50" y="200" style="white" color="16777215" fnType="2">  
+      <IDNr>0</IDNr>  
+      <FunctionType>0</FunctionType>  
+      <IDName>This is my Name</IDName>  
+      <Description>This Function is designed to function</Description>  
+   </Function>  
+</Functions>
+```
+
+
 ## Controls, Inputs, Outputs, Preconditions, Resources, Times
 ## Aspects
 ## Playbacks
