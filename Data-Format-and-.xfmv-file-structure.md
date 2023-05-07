@@ -31,7 +31,7 @@ The XML structure has four hierarchical levels:
    `<Playbacks><Playback>` saves information for the Playback animation functionality.
 
    `<Groups><Group>` saves information for the grouping functionality (currently used in the FMV-Pro desktop version).
-4. The **Fourth level** contains data specific to the elements within each third level and is described in more detail in the following chapters.
+4. The **Fourth level** contains data specific to the elements within each third level including fields and attributes, described in more detail in the following chapters.
 
 ## Functions
 To explain the XML structure and terminology used in the examples, consider a single Function example from the sample data:  
@@ -54,10 +54,10 @@ The `Function` has four data fields at the Fourth level, `IDNr`, `FunctionType`,
 The `Function` has eight attributes that are contained within the `Function` opening tag, such as `fnStyle` and `color`. In general, attributes describe properties and data is more results orientated. Explanations for the fields and attributes follows.
 
 ### Fields
-`<IDNr>`         Number
-`<FunctionType>` Type
-`<IDName>`       Name
-`<Description>`  Description 
+`<IDNr>`         Number  
+`<FunctionType>` Type  
+`<IDName>`       Name  
+`<Description>`  Description   
 
 
 
