@@ -115,7 +115,7 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 > "All", "Any" or "None". Blank is allowed and defaults to "All"
 
 `orphans  ` Information about the presence of orphaned Aspects on the Function.  
-> ℹ️ Used from version 3.0 (Web Assembly) onwards. Derived from base data and used to speed up calculations for graphics rendering. A string of 6 bits to indicate if an orphan is present on each of the six Aspects, in the order TCRPOI. For example, 0 means no orphans, 010100 means that orphans are present on Control and Precondition. Used to display the red rings on the Function rendering.
+> ℹ️ Used from version 3.0 (Web Assembly) onwards. Derived from base data and used to speed up calculations for graphics rendering. A decimal integer representing a string of 6 bits to indicate if an orphan is present on each of the six Aspects, in the order TCRPOI. For example, 0 means no orphans, and 20 would translate to 010100 (binary 20) meaning that orphans are present on Control and Precondition. Used to display the red rings on the Function rendering.
 
 `isInput  ` "true" or "false" to indicate if the Function has at least one Input.  
 > ℹ️ Used from version 3.0 (Web Assembly) onwards. Derived from base data and used to distinguish between Entry Functions and Exit Functions in graphics rendering and in FMI interpretations.
