@@ -37,18 +37,18 @@ The XML structure has four hierarchical levels:
 To explain the XML structure and terminology used in the examples, consider a single Function example from the sample data:  
 ```
 <FM>
-   <Functions colour_t0="-1" colour_t2="0.5" colour_t4="2" c_t0_value="0x40cfff" c_t4_value="0xf00000">  
-      <Function fnStyle="0" Tp="1" Pp="0" x="50" y="200" style="white" color="16777215" fnType="2">  
-         <IDNr>0</IDNr>  
-         <FunctionType>0</FunctionType>  
-         <IDName>This is my Name</IDName>  
-         <Description>This Function is designed to function</Description>  
-         <metadata>
-            <KeyName1>0</KeyName1>
-            <Another_Key_2 active="true" equation="3+1">4</Another_Key_2>
-         </metadata>
-      </Function>  
-   </Functions>
+  <Functions colour_t0="-1" colour_t2="0.5" colour_t4="2" c_t0_value="0x40cfff" c_t4_value="0xf00000">  
+    <Function fnStyle="0" Tp="1" Pp="0" x="50" y="200" style="white" color="16777215" fnType="2">  
+      <IDNr>0</IDNr>  
+       <FunctionType>0</FunctionType>  
+      <IDName>This is my Name</IDName>  
+      <Description>This Function is designed to function</Description>  
+      <metadata>
+        <KeyName1>0</KeyName1>
+        <Another_Key_2 active="true" equation="3+1">4</Another_Key_2>
+      </metadata>
+    </Function>  
+  </Functions>
 </FM>
 ```
 The second level `Functions` is shown with five attributes (`colour_t0` and so on). These are properties that apply generally to all Functions and will be described under the sub-heading **Settings**. Depending on the version and functionality used, these settings may not be present in any given data file.
@@ -80,8 +80,8 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 
 `<metadata>    ` Contains data entered by the user as Key/Value pairs. For example:  
 >     <metadata>
->        <KeyName1>0</KeyName1>
->        <Another_Key_2 active="true" equation="3+1">4</Another_Key_2>
+>       <KeyName1>0</KeyName1>
+>       <Another_Key_2 active="true" equation="3+1">4</Another_Key_2>
 >     </metadata>  
 > The first user entered Key is `KeyName1` and the Value is `0`.  
 > The second user entered Key is `Another_Key_2` and the Value is `4`. The Value in this Key is calculated from an equation because the attribute `active="true"` is set, and the equation itself is contained in the attribute `equation="3+1"`.  
@@ -97,7 +97,7 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 
 `style    ` The selected pre-set colour of the Function:
 > white, blue, green, grey, red, yellow, purple, custom  
-> ⚠️ This attribute is not used from version 3.0 (Web Assembly) onwards. The color is stored as a value in the `color` attribute, and `style` is defaulted to 'custom' for backwards compatability.
+> ℹ️ This attribute is not used from version 3.0 (Web Assembly) onwards. The color is stored as a value in the `color` attribute, and `style` is defaulted to 'custom' for backwards compatability.
 
 `color    ` If the style is 'custom' then this is used to store the custom colour value.  
 > ℹ️ The number is stored as a 32bit unsigned integer representing an RGB HEX color value.  
@@ -113,6 +113,12 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 
 `profileP` `profileR` `profileC` `profileT` The FMI Profile settings for the remaining Aspects:
 > "All", "Any" or "None". Blank is allowed and defaults to "All"
+
+`orphans  ` Information about the presence of orphaned Aspects on the Function.  
+> ℹ️ Used from version 3.0 (Web Assembly) onwards. Derived from base data and used to speed up calculations for graphics rendering. A string of 6 bits to indicate if an orphan is present on each of the six Aspects, in the order TCRPOI. For example, 0 means no orphans, 010100 means that orphans are present on Control and Precondition. Used to display the red rings on the Function rendering.
+
+`isInput  ` "true" or "false" to indicate if the Function has at least one Input.  
+> ℹ️ Used from version 3.0 (Web Assembly) onwards. Derived from base data and used to distinguish between Entry Functions and Exit Functions in graphics rendering and in FMI interpretations.
 
 `Kt ` `Kp ` The calculated colour to display on the Function.  
 > Used by both the Variability Tracer and the FMI interpretation that uses Metadata and equations.  
@@ -139,8 +145,89 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 > ⚠️ Not used in version 3.0 (Web Assembly).
 
 ## Controls, Inputs, Outputs, Preconditions, Resources, Times
+These six sections (representing Aspects of a FRAM Function) use the same data structure so they will be explained together.  In the example below, `Control` can be replaced by `Input`, `Output`, `Precondition`, `Resource` or `Time`.
+```
+<FM>
+  <Controls>
+    <Control orphan="0">
+      <IDNr>1</IDNr>
+      <IDName>Lessons learned</IDName>
+      <FunctionIDNr>2</FunctionIDNr>
+    </Control>
+  </Controls>
+</FM>
+```
+### Settings
+Controls, Inputs, Outputs, Preconditions, Resources and Times do not use attributes at the second level.
+
+### Fields
+`<IDNr>        ` A sequential index number.
+
+`<IDName>      ` The name or label as entered by the user.  
+> The IDName is used to generate potential couplings when an Output IDName matches the IDName of another aspect on another Function.
+
+`<FunctionIDNr>` An index number that identifies the Function it belongs to by matching the Function's IDNr Field.  
+> For example, an Output with the `FunctionIDNr` of `3` will be an output of the Function that has an `IDNr` of `3`.
+
+### Attributes
+`orphan` "true" or "false" to indicate if the aspect is an orphan. 
+> An orphan means that the `IDName` does match any other aspect to make a potential coupling. More granular than the orphan attribute on the Function. Used to highlight the aspect name on the data entry sidebar.
+
 ## Aspects
+The Aspects section was first used to store information specific to the display of a potential coupling (the line that connects two aspects from different Functions), such as the location of the label displaying the shared `IDName`. In later versions it also stores display settings and information on every coupling to speed up the graphical rendering and interaction of the model. Because this data is calculated and derived from the base data explained in the preceding chapters, it is not essential for a working data file and will be generated or overwritten by the FMV as needed.  
+```
+<FM>
+  <Aspects scaleFunction="1" scaleAspect="1" scaleZoom="1">
+    <Aspect x="0" y="0" directionX="from" directionY="to" outputFn="0" toFn="2" notGroup="true">
+      <Name>0|Lessons learned|2|C</Name>
+      <Curve>266.87|194.69|333.34|103.33|316.72|149.01|283.49|194.69|300.11|171.85</Curve>
+      <Curve2>M 333.34 103.33 Q 316.72 149.01 300.11 171.85 Q 283.49 194.69 266.87 194.69</Curve2>
+    </Aspect>
+  </Aspects>
+</FM>
+```
+### Settings
+`scaleFunction` Saves the scale setting for the text size of the `IDName` displayed on all Functions.  
+> Default is `1`.
+
+`scaleAspect  ` Saves the scale setting for the text size of the `IDName` displayed on all aspect/coupling labels.  
+> Default is `1`.
+
+`scaleZoom    ` Saves the overall model scale zoom level.  
+> The default for new models in the older FMV (desktop) versions is `1`. The default for new models in version 3.0 (Web Assembly) is `1.5`.
+
+### Fields
+`Name  ` A unique name for each coupling built from four data items separated by the pipe character `|`.  
+> In the example above `0|Lessons learned|2|C`, the first data item is `0` that represents the `IDNr` of the Function that has the Output for the coupling.  
+> The second data item, `Lessons learned`, is the shared `IDName` from the two aspects that create the coupling.  
+> The third data item, in this example `2`, is the `IDNr` of the Function at the downstream end of the coupling.  
+> The last data item, `C`, is the type of aspect that the coupling connects with on the downstream Function, where `C` = Control, `I` = Input, `P` = Precondition, `R` = Resource and `T` = Time.
+
+`Curve ` Calculated coordinates used to draw the curve visualising the potential coupling.
+
+`Curve2` The same `Curve` coordinates in a SVG Path format.  
+> ℹ️ From version 3.0 (Web Assembly), the curve was calculated and stored as an SVG Path to speed up graphics rendering. This is represented by a "move to" coordinate followed by two smoothly joined quadratic Bezier curves with absolute coordinates. The previous `Curve` continues to be calculated and stored for backwards compatibility. 
+
+### Attributes
+`x` and `y` The x,y coordinates of the aspect/coupling label relative to the centre point of the curve.  
+`directionX` and `directionY` Indicates the position direction of the label relative to the ends of the curve.  
+> If `x` and `y` are both `0` then the label is exactly on the centre point of the curve (where the two Bezier curves join). Fractional numbers then represent a proportional distance to one or other end of the curve.  
+> Valid values for `directionX` and `directionY` are "from" or "to", and indicates which end of the curve the label is closer to, where "from" is the downstream end and "to" is the Output end.
+
+`outputFn` The `IDNr` of the Function that has the Output for the coupling.  
+> The same as contained in the `Name` Field, stored here for faster reference during graphical rendering.
+
+`toFn    ` The `IDNr` of the Function at the downstream end of the coupling.  
+> The same as contained in the `Name` Field, stored here for faster reference during graphical rendering.
+
+`notGroup` "true" or "false" to indicate if a coupling is internal to a group.  
+> Used to turn off the display of a coupling if it is internal to a collapsed Group of Functions.
+
 ## Playbacks
+
+
+ℹ️ Used from version 3.0 (Web Assembly) onwards.
+
 ## Groups
 
    
