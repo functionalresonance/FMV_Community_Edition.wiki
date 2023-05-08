@@ -67,18 +67,18 @@ The `Function` has eight **Attributes** that are contained within the `Function`
 > ⚠️ Used by the FMV-Pro (desktop) version and not currently implemented in version 3.0 (Web Assembly).
 
 ### Fields
-`<IDNr>        ` An index number for the Function. Sequential, beginning with zero
+`IDNr        ` An index number for the Function. Sequential, beginning with zero
 
-`<FunctionType>` The type of Function as determined by the application. Valid values are:
+`FunctionType` The type of Function as determined by the application. Valid values are:
 > 0 (Foreground)  
 > 1 (Variable foreground)  
 > 2 (Background)  
 
-`<IDName>      ` The name of the Function as entered by the user.
+`IDName      ` The name of the Function as entered by the user.
 
-`<Description> ` The description of the Function as entered by the user.
+`Description ` The description of the Function as entered by the user.
 
-`<metadata>    ` Contains data entered by the user as Key/Value pairs. For example:  
+`metadata    ` Contains data entered by the user as Key/Value pairs. For example:  
 >     <metadata>
 >       <KeyName1>0</KeyName1>
 >       <Another_Key_2 active="true" equation="3+1">4</Another_Key_2>
@@ -162,16 +162,18 @@ These six sections (representing Aspects of a FRAM Function) use the same data s
 Controls, Inputs, Outputs, Preconditions, Resources and Times do not use attributes at the second level.
 
 ### Fields
-`<IDNr>        ` A sequential index number.
+`IDNr        ` A sequential index number.
 
-`<IDName>      ` The name or label as entered by the user.  
+`IDName      ` The name or label as entered by the user.  
 > The IDName is used to generate potential couplings when an Output IDName matches the IDName of another aspect on another Function.
 
-`<FunctionIDNr>` An index number that identifies the Function it belongs to by matching the Function's IDNr Field.  
+`FunctionIDNr` An index number that identifies the Function it belongs to by matching the Function's IDNr Field.  
 > For example, an Output with the `FunctionIDNr` of `9` will be an output of the Function that has an `IDNr` of `9`.
 
+`Description   ` Included in the original file format but not used by the FMV. Defaults to `null`.
+
 ### Attributes
-`orphan` "true" or "false" to indicate if the aspect is an orphan. 
+`orphan` "true" or "false" to indicate if the aspect is an orphan.  
 > An orphan means that the `IDName` does match any other aspect to make a potential coupling. More granular than the orphan attribute on the Function. Used to highlight the aspect name on the data entry sidebar.
 
 ## Aspects
@@ -241,7 +243,6 @@ The `Playbacks` section contains a list of Functions and Couplings to highlight 
   </Playbacks>
 </FM>
 ```
-
 The format is not explained further because backwards compatibility will not be maintained. 
 
 ## Groups
