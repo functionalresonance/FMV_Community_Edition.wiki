@@ -224,12 +224,43 @@ The Aspects section was first used to store information specific to the display 
 > Used to turn off the display of a coupling if it is internal to a collapsed Group of Functions.
 
 ## Playbacks
+In the older FMV (desktop) versions, the Playback functionality allowed for the manual recording and playback of an instantiation, to help visualise the activation of Functions and the realisation of potential couplings becoming actual couplings.
 
+⚠️ From version 3.0 (Web Assembly) onwards, this has been superseded by the more automated visualisation of the FMI, the FRAM Model Interpreter, integrated into the FMV. (The two methods overlapped and were both present in the FMV-Pro desktop version).
 
-ℹ️ Used from version 3.0 (Web Assembly) onwards.
+The `Playbacks` section contains a list of Functions and Couplings to highlight in sequence during playback. The list was selected manually by the user. The format is not explained further because backwards compatibility will not be maintained. 
 
 ## Groups
+Stores information needed to display and control the grouping of Functions on two levels, where a subset of Functions within a model may have a designated parent that the child Functions and their aspects can collapse into.
+⚠️ Used by the FMV-Pro (desktop) version and not currently implemented in version 3.0 (Web Assembly).
+```
+<FM>
+  <Groups>
+    <Group active="false">
+      <FunctionIDNr>4</FunctionIDNr>
+      <CHILD>3|1|2</CHILD>
+    </Group>
+  </Groups>
+</FM>
+```
+### Settings
+Groups does not use attributes at the second level.
 
-   
+### Fields
+`FunctionIDNr` The `IDNr` of the Function that acts as the parent.  
+> When the Group is collapsed, this Function remains to represent the Group, displayed with a double line border. When collapsed, couplings from child Functions that connect with Functions outside the group will be displayed as connecting with the parent, and couplings internal to the Group will not be displayed.
+
+`CHILD       ` A list of Function `IDNr`s that represent the children Functions of the Group.  
+> The `IDNr` in the list are separated by the pipe character `|`.
+
+### Attributes
+`active` "true or "false" indicating the current status of the Group.  
+> When the Group is collapsed the value is "true". When the Group is expanded the value is "false".
+
+
+
+
+
+
 
 
