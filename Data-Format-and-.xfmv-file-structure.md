@@ -212,7 +212,8 @@ The Aspects section was first used to store information specific to the display 
 `x` and `y` The x,y coordinates of the aspect/coupling label relative to the centre point of the curve.  
 `directionX` and `directionY` Indicates the position direction of the label relative to the ends of the curve.  
 > If `x` and `y` are both `0` then the label is exactly on the centre point of the curve (where the two Bezier curves join). Fractional numbers then represent a proportional distance to one or other end of the curve.  
-> Valid values for `directionX` and `directionY` are "from" or "to", and indicates which end of the curve the label is closer to, where "from" is the downstream end and "to" is the Output end.
+> Valid values for `directionX` and `directionY` are "from" or "to", and indicates which end of the curve the label is closer to, where "from" is the downstream end and "to" is the Output end.  
+> ℹ️ In the older FMV (desktop) versions the custom positioning of the label was unrestricted and sometimes led to the label disappearing out of bounds of the display if the Functions were moved. From version 3.0 (Web Assembly) onwards, the label is always snapped to a position somewhere along the curve. When the Functions are moved and the curve is redrawn, the label maintains its relative position along the new curve.
 
 `outputFn` The `IDNr` of the Function that has the Output for the coupling.  
 > The same as contained in the `Name` Field, stored here for faster reference during graphical rendering.
@@ -232,6 +233,7 @@ The `Playbacks` section contains a list of Functions and Couplings to highlight 
 
 ## Groups
 Stores information needed to display and control the grouping of Functions on two levels, where a subset of Functions within a model may have a designated parent that the child Functions and their aspects can collapse into.
+
 ⚠️ Used by the FMV-Pro (desktop) version and not currently implemented in version 3.0 (Web Assembly).
 ```
 <FM>
@@ -257,10 +259,6 @@ Groups does not use attributes at the second level.
 `active` "true or "false" indicating the current status of the Group.  
 > When the Group is collapsed the value is "true". When the Group is expanded the value is "false".
 
-
-
-
-
-
-
-
+##Example file
+```
+```
