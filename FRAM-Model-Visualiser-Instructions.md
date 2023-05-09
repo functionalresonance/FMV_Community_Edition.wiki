@@ -25,7 +25,7 @@ The program is free software provided under the following license. The source co
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ## Using the FMV
-### Project Control
+### Project control
 The menu bar along the top has the following items, explained from left to right:  
 ![Menu bar](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/Menubar.png)  
 - **Open (upload)**: Opens a file browser for selecting a project data file saved previously or supplied, and loads it into the Visualiser window. Any `.xfmv` file saved from any version of FMV is compatible. To create a new file from a blank screen, if a previous file has already been loaded, simply refresh the browser window (In Edge this is Ctrl+R or in many browsers F5).
@@ -44,7 +44,7 @@ The menu bar along the top has the following items, explained from left to right
 - **Login/Logout**: When the application is first opened as an anonymous user, this is displayed as a login icon, used to log in to the application to unlock the full range of functionality. When logged in, it is displayed as a logout icon, used to log off and return to the basic view.  
 - **Info**: Displays an information screen with basic instructions and provides access to additional content including this manual, the license and the source code.
 
-### Function Control
+### Function control
 The side bar has the following items used for interacting with individual Functions, explained from top to bottom:  
 - ![Plus](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/plus.png) **New Function**: This will cause a new empty hexagon to appear in the Visualiser window, representing a new Function. Focus then moves to the text box to the right of the control where the name of the Function can be entered. The name is saved when you move away from the text box (Tab or click away) and is then displayed on the Function in the Visualiser window. If you do not enter a name and click away, a default index number will be used, but this can be edited. To delete a function, delete all Aspect text (below) and then delete the Name text, and click away.    
   ℹ️  The name should be short but distinct. Function names should begin with a verb in the infinitive form (but without the ‘to’), because a function describes an activity.  
@@ -68,7 +68,7 @@ The main window in the application is used to visualise the FRAM model rendered 
 - **Foreground Functions** are shown with a white interior. A Background Function becomes a Foreground Function if one or more of the other four Aspects (P, R, C, T) are defined. The FMV will automatically detect whether a function is a foreground function. A Foreground Function is expected to have at least one Input.  
 ![Prepare Work Example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/prepare_work_example.svg)  
 - To interact with a Function, select it by clicking on it in the Visualiser window where it will then be shown with a blue highlight. Unselect by clicking the background behind the Functions, or you can select a different Function. You can also cycle through the Functions using the left and right arrow keys.  
-- When a Function is selected, the Function Control side bar will show the data for the selected Function, as described above. All coupling lines associated with the selected Function will also be coloured blue. These represent the Function's Aspects that are potentially coupled with the Aspects of other Functions.  
+- When a Function is selected, the Function control side bar will show the data for the selected Function, as described above. All coupling lines associated with the selected Function will also be coloured blue. These represent the Function's Aspects that are potentially coupled with the Aspects of other Functions.  
 - A Function that is selected can be moved around in the Visualiser window by clicking and dragging with the mouse; the couplings to other Functions will automatically follow the movement. If the image of the model extends beyond the visible window, then scroll bars will appear so you can scroll to any part of the model.  
 
 ## FMI - FRAM Model Interpreter
@@ -76,7 +76,7 @@ The FRAM Model Interpreter (FMI) is a software tool that can be used to interpre
 
 The FMI is also offered as a stand-alone application with its own descriptive manual, available on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
 
-The **FMI Controls** are located at the bottom of the Function Control side bar and are explained as follows:  
-![FMI Controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png) 
+The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:  
+![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png) 
 
 
