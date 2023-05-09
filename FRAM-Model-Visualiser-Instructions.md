@@ -85,7 +85,17 @@ The **FMI controls** are located at the bottom of the Function control side bar 
 - ![Continue Interpretation](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_play.png) **Continue Interpretation**: Start and 'play' the entire interpretation from start to finish, after clicking Reset. If the model has already progressed, this will continue the model interpretation and progress again through all Cycles until either all Exit functions have been activated, or no functions are activated in a Cycle.  
 - ![Show activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_active.png) **Show activated**: Highlight green all Functions that were activated during the interpretation. Usually checked at the end of an interpretation but can also be checked after any cycle.  
 - ![Show not activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_notactive.png) **Show not activated**: Highlight red all functions that were NOT activated during the interpretation. This is the opposite of Show activated above and together can be used to help troubleshoot a model to find where or why a Function is not being activated or a coupling is not being completed.  
-- ![Show FMI LOG](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_log.png) **Show FMI LOG**: Display the 'FMI LOG' window containing text results of the interpretation.
+- ![Show FMI LOG](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_log.png) **Show FMI LOG**: Display the 'FMI LOG' window containing text results of the interpretation. The window can be opened at any time and will display results up to the current cycle.  
+  If the model does NOT pass the initialisation on the first step, then the FMI LOG will display automatically to show warnings explaining what needs to be completed before the interpretation can begin, such as orphans, missing Inputs and missing Outputs. For example:  
+  `WARNING: <Leave harbour> does not have any Inputs`  
+  `WARNING: <Finish loading> has an orphan`  
+  `WARNING: <Trim vessel> does not have any Outputs`  
+  If the model passes the first initialisation step (Cycle 0), then interpretation results are displayed.
+
+
+
+
+
 
 
 
