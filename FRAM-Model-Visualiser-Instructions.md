@@ -1,4 +1,6 @@
 # Instructions for use of the FRAM Model Visualiser (FMV)
+Created from the original FMV instructions © Erik Hollnagel & Rees Hill (2014-2020)
+
 ## Installation
 The FMV is used to model complex socio-technical systems using the Functional Resonance Analysis Method - FRAM.
 The software is a Web Assembly application that runs in a users web browser and is available at: 
@@ -90,7 +92,22 @@ The **FMI controls** are located at the bottom of the Function control side bar 
   `WARNING: <Leave harbour> does not have any Inputs`  
   `WARNING: <Finish loading> has an orphan`  
   `WARNING: <Trim vessel> does not have any Outputs`  
-  If the model passes the first initialisation step (Cycle 0), then interpretation results are displayed.
+  If the model passes the first initialisation step (Cycle 0), then interpretation results are displayed according to the following structure:  
+  - Title and time stamp.  
+  - Identification of Entry and Exit functions. For example:  
+    `Entry function <Finish loading>`  
+    `Exit function <Commence voyage>`  
+  - Interpretation Profile – a summary of the Interpretation Profile settings for each foreground function. For example:  
+    `Function <Man harbour stations> Input: All Precondition: All Resource: All Control: All Time: All`  
+  - Confirmation of the initialisation success and a listing of the Background functions and Entry functions that have been activated ready for the first interpretation cycle.  
+  - Cycle results. Each cycle begins with a heading, such as:  
+    `BEGIN CYCLE 1`  
+    Then there is a list of each function that was activated during that cycle, meaning that the function is ready, and all the aspect conditions have been fulfilled. If no functions activate then this message will be displayed:  
+    `No functions were activated during this cycle.`  
+
+
+
+
 
 
 
