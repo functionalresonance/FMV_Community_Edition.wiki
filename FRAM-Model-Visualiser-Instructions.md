@@ -74,10 +74,11 @@ The main window in the application is used to visualise the FRAM model rendered 
 - A Function that is selected can be moved around in the Visualiser window by clicking and dragging with the mouse; the couplings to other Functions will automatically follow the movement. If the image of the model extends beyond the visible window, then scroll bars will appear so you can scroll to any part of the model.  
 
 ## FMI - FRAM Model Interpreter
-The FRAM Model Interpreter (FMI) is a software tool that can be used to interpret a FRAM model and through that determine how the described activity or task may develop. The FMI provides a realisation or interpretation of a given model in the sense that it examines the consequences of the couplings specified by the Aspects of the model’s Functions and thereby shows how an event can develop. The FMI can therefore be used to determine how the potential couplings defined in the model will be realised as actual couplings for specified conditions – an instantiation.
+The FRAM Model Interpreter (FMI) is a software tool that can be used to interpret a FRAM model and through that determine how the described activity or task may develop. The FMI provides a realisation or interpretation of a given model in the sense that it examines the consequences of the couplings specified by the Aspects of the model’s Functions and thereby shows how an event can develop. The FMI can therefore be used to determine how the *potential* couplings defined in the model will be realised as *actual* couplings for specified conditions – an instantiation.
 
 The FMI is also offered as a stand-alone application with its own descriptive manual, available on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
 
+### FMI control
 The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:
 
 ![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png) 
@@ -97,13 +98,29 @@ The **FMI controls** are located at the bottom of the Function control side bar 
   - Identification of Entry and Exit functions. For example:  
     `Entry function <Finish loading>`  
     `Exit function <Commence voyage>`  
-  - Interpretation Profile – a summary of the Interpretation Profile settings for each foreground function. For example:  
+  - Interpretation Profile – a summary of the Interpretation Profile settings for each Foreground Function. For example:  
     `Function <Man harbour stations> Input: All Precondition: All Resource: All Control: All Time: All`  
   - Confirmation of the initialisation success and a listing of the Background functions and Entry functions that have been activated ready for the first interpretation cycle.  
   - Cycle results. Each cycle begins with a heading, such as:  
     `BEGIN CYCLE 1`  
     Then there is a list of each function that was activated during that cycle, meaning that the function is ready, and all the aspect conditions have been fulfilled. If no functions activate then this message will be displayed:  
-    `No functions were activated during this cycle.`  
+    `No functions were activated during this cycle.`
+
+### FMI Profile
+It is expected that most FRAM models do not follow a simple linear progression because of the complexity of socio technical systems that they are attempting to model. It is not unusual for larger models to have several diverging and converging branches, feedback loops, and multiple entry and exit points. This can result in Functions that mutually depend on or block (interlock) each other, which in practice may led to conditions where functions wait forever for an aspect to become fulfilled. The FMI can identify these cases by interpreting the model step-by-step while keeping track of the status of all the aspects and activation conditions. A further purpose of the FMI is to investigate the consequences of variability of functions. In the basic FMI this is done by means of an **interpretation profile** which specifies the conditions under which a function may become activated, rather than by considering the variability of outputs directly.
+
+When the FMI is first used on a model, the default assumption is that a Function's method evaluates the aspects as follows:
+
+    IF ALL (defined) Inputs are present AND 
+    IF ALL (defined) Preconditions are present AND 
+    IF ALL (defined) Resources are present AND 
+    IF ALL (defined) Times are present AND 
+    IF ALL (defined) Controls are present, THEN the function is activated
+    OTHERWISE wait
+
+In the following example, the Function `<To leave harbour>` has one Input, three Preconditions, one Control, and one Resource. In the nominal condition, the function will be activated if all defined aspects are present.  
+![To leave harbour](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/leave_harbour_example.svg)  
+
 
 
 
