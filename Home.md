@@ -4,5 +4,5 @@ Check here for documentation as it is updated, including user manuals, file spec
 
 Use the sidebar on the right to navigate the current structure.
 
-The latest user manual is here:  
-[FRAM Model Visualiser Instructions](https://github.com/Zerprize-Limited/FMV_Community_Edition/wiki/FRAM-Model-Visualiser-Instructions)
+### The latest user manual is here:  
+### [FRAM Model Visualiser Instructions](https://github.com/Zerprize-Limited/FMV_Community_Edition/wiki/FRAM-Model-Visualiser-Instructions)
