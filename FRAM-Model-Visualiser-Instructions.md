@@ -76,7 +76,16 @@ The FRAM Model Interpreter (FMI) is a software tool that can be used to interpre
 
 The FMI is also offered as a stand-alone application with its own descriptive manual, available on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
 
-The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:  
+The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:
+
 ![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png) 
+
+- ![Reset FMI](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_reset.png) **Reset FMI**: Reset the interpretation and return the model to its original state. Use this button at any stage to clear the results and start over.  
+- ![Advance one cycle](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_step.png) **Advance one cycle**: Start or progress the interpretation one step at a time. The first step Initialises the model and will highlight the Entry, Exit and Background Functions. Subsequent clicks will continue the interpretation one step at a time. Each step is called a Cycle, where only the Functions that have been activated by their Inputs will consider producing an Output dependant on other Aspects.  
+- ![Continue Interpretation](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_play.png) **Continue Interpretation**: Start and 'play' the entire interpretation from start to finish, after clicking Reset. If the model has already progressed, this will continue the model interpretation and progress again through all Cycles until either all Exit functions have been activated, or no functions are activated in a Cycle.  
+- ![Show activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_active.png) **Show activated**: Highlight green all Functions that were activated during the interpretation. Usually checked at the end of an interpretation but can also be checked after any cycle.  
+- ![Show not activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_notactive.png) **Show not activated**: Highlight red all functions that were NOT activated during the interpretation. This is the opposite of Show activated above and together can be used to help troubleshoot a model to find where or why a Function is not being activated or a coupling is not being completed.  
+- ![Show FMI LOG](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_log.png) **Show FMI LOG**: Display the 'FMI LOG' window containing text results of the interpretation.
+
 
 
