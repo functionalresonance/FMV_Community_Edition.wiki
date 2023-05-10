@@ -62,7 +62,7 @@ The side bar has the following items used for interacting with individual Functi
 - ![Function Colour](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/paint.png) **Function Colour**: It is possible to choose the colour of a hexagon’s edge. This may be useful to mark functions that somehow differ, for instance, because they are carried out by different parts of an organisation. The default colour is white, meaning no colouring of the edge. The control opens a palette to select from a range of pre-defined colours. The top row of colours represent the standard base colours available in previous versions of FMV. The top left button resets a Function to no colour. The bar at the top that displays the selected colour can be clicked to open a further control that allows for the creation of custom colours. To apply the selected colour and close the palette, click the **`X`** button, press the Enter key, or click away from the control. To cancel the selection and return to the previous selection, press the **`Esc`** key.  
 
 ### Visualiser window
-The main window in the application is used to visualise the FRAM model rendered as a graphical representation, either the model that is being built, or the project that has been opened and uploaded into the application. The visualisation shows hexagons, representing the Functions, as well as lines connecting the hexagons, or couplings. The six points of the Function hexagon represent the six Aspects, and coupling lines join an Aspect from one Function with an Aspect from another Function if they share the same name, with the label of the shared name appearing in the centre of the coupling.  
+The main window in the application is used to visualise the FRAM model rendered as a graphical representation, either the model that is being built, or the project that has been opened and uploaded into the application. The visualisation shows hexagons, representing the Functions, as well as lines connecting the hexagons, or couplings. The six points of the Function hexagon represent the six Aspects, and coupling lines join an Aspect from one Function, to an Aspect from another Function if they share the same name, with the label of the shared name appearing in the centre of the coupling. These couplings describe how an Output from one (upstream) function may serve as an Input / Precondition / Resource / Time / Control of one or more (downstream) functions.  
 - For some functions the Aspects may be marked with a thick red circle. This means that the Aspects are '**orphans**', or in other words that the model is incomplete. The designation of an Aspect as an orphan aspect is made automatically by the FMV according to the FRAM syntax.  
   ⚠️ Caution: An Aspect is marked as an orphan if the Aspect name is unique, i.e., does not match the name of any other Aspect. This will happen when a name is entered for the first time, since it obviously will be unique, but also if the name has been misspelled. In addition to actual misspellings this may happen because the name includes a non-printing character, such as a carriage return, a tab, or a space, which can occur inadvertently with copy and paste. Conversely, two Aspects may become connected if they contain the same incorrect string. During model creation always check for both expected and unexpected couplings.  
   ![Orphan Example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/orphan_1.svg)  
@@ -79,16 +79,18 @@ The FRAM Model Interpreter (FMI) is a software tool that can be used to interpre
 The FMI is also offered as a stand-alone application with its own descriptive manual, available on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
 
 ### FMI control
-The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:
-
-![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png) 
-
+![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png)  
+The **FMI controls** are located at the bottom of the Function control side bar and are explained as follows:  
 - ![Reset FMI](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_reset.png) **Reset FMI**: Reset the interpretation and return the model to its original state. Use this button at any stage to clear the results and start over.  
-- ![Advance one cycle](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_step.png) **Advance one cycle**: Start or progress the interpretation one step at a time. The first step Initialises the model and will highlight the Entry, Exit and Background Functions. Subsequent clicks will continue the interpretation one step at a time. Each step is called a Cycle, where only the Functions that have been activated by their Inputs will consider producing an Output dependant on other Aspects.  
+- ![Advance one cycle](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_step.png) **Advance one cycle**: Start or progress the interpretation one step at a time. The first step Initialises the model and then, if an error is not produced, will highlight the Entry, Exit and Background Functions as follows: (this is Cycle 0)
+  - **Entry** Functions are highlighted green  
+  - **Exit** Functions are highlighted red  
+  - (Other) **Background** Functions are highlighted blue-grey  
+  - Subsequent clicks will continue the interpretation one step at a time. Each step is called a Cycle, where only the Functions that have been activated by their Inputs will consider producing an Output dependant on their other Aspects. Activated Functions on each Cycle that produce Outputs are then highlighted green.  
 - ![Continue Interpretation](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_play.png) **Continue Interpretation**: Start and 'play' the entire interpretation from start to finish, after clicking Reset. If the model has already progressed, this will continue the model interpretation and progress again through all Cycles until either all Exit functions have been activated, or no functions are activated in a Cycle.  
-- ![Show activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_active.png) **Show activated**: Highlight green all Functions that were activated during the interpretation. Usually checked at the end of an interpretation but can also be checked after any cycle.  
-- ![Show not activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_notactive.png) **Show not activated**: Highlight red all functions that were NOT activated during the interpretation. This is the opposite of Show activated above and together can be used to help troubleshoot a model to find where or why a Function is not being activated or a coupling is not being completed.  
-- ![Show FMI LOG](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_log.png) **Show FMI LOG**: Display the 'FMI LOG' window containing text results of the interpretation. The window can be opened at any time and will display results up to the current cycle.  
+- ![Show activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_active.png) **Show activated**: Highlight green all Functions that were activated during the interpretation. Usually checked at the end of an interpretation but can also be checked after any Cycle.  
+- ![Show not activated](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_notactive.png) **Show not activated**: Highlight red all functions that were NOT activated during the interpretation. This is the opposite of Show activated above, and together the two controls can be used to help troubleshoot a model to find where or why a Function is not being activated or a coupling is not being completed.  
+- ![Show FMI LOG](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_log.png) **Show FMI LOG**: Display the 'FMI LOG' window containing text results of the interpretation. The window can be opened at any time and will display results up to the current Cycle.  
   If the model does NOT pass the initialisation on the first step, then the FMI LOG will display automatically to show warnings explaining what needs to be completed before the interpretation can begin, such as orphans, missing Inputs and missing Outputs. For example:  
   `WARNING: <Leave harbour> does not have any Inputs`  
   `WARNING: <Finish loading> has an orphan`  
@@ -98,16 +100,20 @@ The **FMI controls** are located at the bottom of the Function control side bar 
   - Identification of Entry and Exit functions. For example:  
     `Entry function <Finish loading>`  
     `Exit function <Commence voyage>`  
+    An Entry Function is a Background Function from which the Output is the Input to a Foreground Function.  
+    An Exit Function is a Background Function where the Input comes from an upstream Foreground Function.  
   - Interpretation Profile – a summary of the Interpretation Profile settings for each Foreground Function. For example:  
     `Function <Man harbour stations> Input: All Precondition: All Resource: All Control: All Time: All`  
-  - Confirmation of the initialisation success and a listing of the Background functions and Entry functions that have been activated ready for the first interpretation cycle.  
-  - Cycle results. Each cycle begins with a heading, such as:  
+  - Confirmation of the initialisation success and a listing of the Background Functions and Entry functions that have been activated ready for the first interpretation Cycle.  
+  - Cycle results. Each Cycle begins with a heading, such as:  
     `BEGIN CYCLE 1`  
-    Then there is a list of each function that was activated during that cycle, meaning that the function is ready, and all the aspect conditions have been fulfilled. If no functions activate then this message will be displayed:  
-    `No functions were activated during this cycle.`
+    Then there is a list of each Function that was activated during that Cycle, meaning that the function is ready, and all the aspect conditions have been fulfilled. When a Function is activated its Outputs are then activated and available to downstream Functions on the next Cycle. If no functions activate then this message will be displayed:  
+    `No functions were activated during this cycle.`  
+- ![FMI Delay](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_delay.png) **Delay**: The final control is a slider for setting a delay timer or pause to control the speed that the interpretation is displayed when using the **Continue Interpretation** 'play' control. A longer time will slow down the visualisation between Cycles. A setting of `0` will run the interpretation as fast as the local computer can calculate and render the results in the Visualisation window.  
+  ℹ️ It should be noted that the time of the delay does not relate to 'model time' or time that may be represented by the model or its instantiation. It is only and simply to aid the visualisation of the FMI interpretation.
 
-### FMI Profile
-It is expected that most FRAM models do not follow a simple linear progression because of the complexity of socio technical systems that they are attempting to model. It is not unusual for larger models to have several diverging and converging branches, feedback loops, and multiple entry and exit points. This can result in Functions that mutually depend on or block (interlock) each other, which in practice may led to conditions where functions wait forever for an aspect to become fulfilled. The FMI can identify these cases by interpreting the model step-by-step while keeping track of the status of all the aspects and activation conditions. A further purpose of the FMI is to investigate the consequences of variability of functions. In the basic FMI this is done by means of an **interpretation profile** which specifies the conditions under which a function may become activated, rather than by considering the variability of outputs directly.
+### Interpretation Profile
+It is expected that most FRAM models do not follow a simple linear progression because of the complexity of socio technical systems that they are attempting to model. It is not unusual for larger models to have several diverging and converging branches, feedback loops, and multiple entry and exit points. This can result in Functions that mutually depend on or block (interlock) each other, which in practice may led to conditions where functions wait forever for an aspect to become fulfilled. The FMI can identify these cases by interpreting the model step-by-step while keeping track of the status of all the aspects and activation conditions. A further purpose of the FMI is to investigate the consequences of variability of functions. In the basic FMI this is done by means of an **Interpretation Profile** which specifies the conditions under which a function may become activated, rather than by considering the variability of outputs directly.
 
 When the FMI is first used on a model, the default assumption is that a Function's method evaluates the aspects as follows:
 
@@ -118,18 +124,49 @@ When the FMI is first used on a model, the default assumption is that a Function
     IF ALL (defined) Controls are present, THEN the function is activated
     OTHERWISE wait
 
+This is represented by an **Interpretation Profile** for each Function as follows:  
+`[Input: ALL, Precondition: ALL, Resource: ALL, Time: ALL, Control: ALL]`  
+
+For a particular model structure or to specify conditions for an instantiation, the Interpretation Profile can be adjusted for Foreground Functions individually. The options for each parameter are:  
+- **ALL**: meaning that all aspects of the specified type must be present before the function is activated.
+- **ANY**: meaning that at least one of the aspects of the specified type must be present before the function is activated.
+- **NONE**: meaning that none of the aspects of the specified type will be taken into account before the function is activated.
+- ℹ️ There is no difference between All and Any if there is only one of that Aspect type.
+
 In the following example, the Function `<To leave harbour>` has one Input, three Preconditions, one Control, and one Resource. In the nominal condition, the function will be activated if all defined aspects are present.  
 ![To leave harbour](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/leave_harbour_example.svg)  
+Consider if the Interpretation Profile was changed to this setting:  
+`[Input: ALL, Precondition: `**`ANY`**`, Resource: ALL, Time: ALL, Control: ALL]`   
+In this case the Function could be activated when just one of the Preconditions were present. If that, for instance, was `[Moorings have been dropped]` then the vessel could potentially leave the harbour without being trimmed and with the bow doors open.
 
+### Interpretation Profile control
+To change the Interpretation Profile for a Function, first select the Function in the Visualiser window. The Name and Aspects will be displayed in the Function control side bar.
+- Although not initially visible, there is a button below each **`I` `P` `R` `C` `T`** control used to add new Aspects. The outline of the button will appear when you hover over with the mouse pointer.  
+- Click on the button to cycle through the possible values. A universal maths symbol is displayed to represent the conditions described previously, where:  
+  - ∀ = All  
+  - ∃ = Any  
+  - ∅ = None  
+- For the example above where Precondition was changed to **Any** (and Input, Resource and Control were set to **All**), the resulting Interpretation Profile would be set in the Function control side bar as follows:  
+  ![Interpretation Profile](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_profile_1.png)  
+- ℹ️ Note that it is not possible to set the profile for an Input to **None** because the interpretation rules state that a Foreground Function must have at least one Input.
+- It is possible to cycle the value back to a blank. This is the default and is interpreted exactly the same as **All** (∀).
 
+The conditions explained so far are for defined Aspects that are coupled with Outputs from upstream Functions, that is Input, Precondition, Resource, Control and Time. These settings are not relevant to Background Functions, which only have Outputs and are defined by FRAM as having no variability. Their Outputs are considered constant and available during every interpretation Cycle.
 
+A special case are **Entry Functions**. As with other Background Functions, their Outputs are present on Cycle 0 when the interpretation begins, which
+means that downstream Functions can become active on Cycle 1, provided any other specific conditions are fulfilled. The difference is that an Output from an Entry Function couples with a downstream Input and (because Foreground Function must have at least one Input to activate) are key to the propagation of the interpretation. By default, the Output is only activated on Cycle 0 to prevent that the Entry Function continues to start the model.
 
+The default behaviour of Entry Functions can be overridden to investigate specific situations, for example, to test the behaviour of a feedback loop in a model that requires the Entry Function to activate on a repetitive cycle. This is achieved with the following control:  
+- First use the **Reset FMI** and **Advance one cycle** FMI controls to identify the Entry, Exit and other Background Functions.
+- Select the Entry Function by clicking on it in the Visualiser window.  
+- There is a text box below the **`O`** control used to add new Outputs. Click on it to enter a value (it will only become editable if an Entry Function is selected).  
+- A number can be entered as a valid input and interpreted as follows:
+  - **0 = Initial only**: This is the same as the default behaviour if left blank. The Entry Function will only activate on Cycle 0.  
+  - **Integer N = Every N<sup>th</sup> Cycle**: The Entry Function will activate on Cycle 0 and then every N<sup>th</sup> Cycle. For example, if a 1 is entered the Entry Function will activate every Cycle. If a 3 is entered then the Entry Function will activate on Cycle 0, 3, 6, 9 and so on for every multiple of 3.  
+  ℹ️ This setting expects a whole number integer. Decimals greater than 1 will be accepted but may cause unexpected results (the Function will only activate if the multiple results in exactly a whole number).  
+  - **0<p<1 = Random Probability p()**: If an integer between 0 and 1 is entered then this will be treated like a probability and the Function will activate if a pseudo-random number generated on each Cycle is less than or equal to the probability. For example, if 0.5 is entered then the Function will activate 50% of the time, but exactly on which Cycle is not pre-determined. The random pattern will be different every time the FMI is reset.
+- The Entry Function in the example below shows a setting that will cause it to activate on Cycle 0 and then every 5<sup>th</sup> Cycle:  
+  ![Entry Profile](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_profile_2.png)  
 
-
-
-
-
-
-
-
-
+The final FMI example below shows the full model used in the FMI examples above after Cycle 0, when the Entry, Exit and other Background Functions have been identified and highlighted:  
+![Cycle 0 example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/leave_harbour_example_2.svg)
