@@ -68,10 +68,13 @@ The main window in the application is used to visualise the FRAM model rendered 
   ![Orphan Example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/orphan_1.svg)  
 - **Background Functions** are shown with a grey interior, or in some render options simply as the Function name inside an oblong. A function is recognised as a background function if it only has one or more Inputs (also called an **Entry** Function) or one or more Outputs (also called a drain or **Exit** Function). The FMV will automatically detect whether a function is a Background Function.  
 - **Foreground Functions** are shown with a white interior. A Background Function becomes a Foreground Function if one or more of the other four Aspects (P, R, C, T) are defined. The FMV will automatically detect whether a function is a foreground function. A Foreground Function is expected to have at least one Input.  
-![Prepare Work Example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/prepare_work_example.svg)  
+> ![Prepare Work Example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/prepare_work_example.svg)  
+> A FRAM model with eight grey Background Functions and three white Foreground Functions. One of the Foreground Functions is selected as shown by the blue highlight.  
 - To interact with a Function, select it by clicking on it in the Visualiser window where it will then be shown with a blue highlight. Unselect by clicking the background behind the Functions, or you can select a different Function. You can also cycle through the Functions using the left and right arrow keys.  
-- When a Function is selected, the Function control side bar will show the data for the selected Function, as described above. All coupling lines associated with the selected Function will also be coloured blue. These represent the Function's Aspects that are potentially coupled with the Aspects of other Functions.  
-- A Function that is selected can be moved around in the Visualiser window by clicking and dragging with the mouse; the couplings to other Functions will automatically follow the movement. If the image of the model extends beyond the visible window, then scroll bars will appear so you can scroll to any part of the model.  
+- When a Function is selected, the Function control side bar will show the data for the selected Function, as described previously. All coupling lines associated with the selected Function will also be coloured blue. These represent the Function's Aspects that are potentially coupled with the Aspects of other Functions.  
+- A Function that is selected can be moved around in the Visualiser window by clicking and dragging with the mouse; the couplings to other Functions will automatically follow the movement. If the image of the model extends beyond the visible window, then scroll bars will appear so you can scroll to any part of the model.
+
+ℹ️ Because the FMI application is presented within a web browser, additional functionality is available from the menu and commands of the web browser, such as the **Zoom** features mentioned previously, **Translate**, and the **Find on page** search features. 
 
 ## FMI - FRAM Model Interpreter
 The FRAM Model Interpreter (FMI) is a software tool that can be used to interpret a FRAM model and through that determine how the described activity or task may develop. The FMI provides a realisation or interpretation of a given model in the sense that it examines the consequences of the couplings specified by the Aspects of the model’s Functions and thereby shows how an event can develop. The FMI can therefore be used to determine how the *potential* couplings defined in the model will be realised as *actual* couplings for specified conditions – an instantiation.
@@ -169,4 +172,8 @@ The default behaviour of Entry Functions can be overridden to investigate specif
   ![Entry Profile](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_profile_2.png)  
 
 The final FMI example below shows the full model used in the FMI examples above after Cycle 0, when the Entry, Exit and other Background Functions have been identified and highlighted:  
-![Cycle 0 example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/leave_harbour_example_2.svg)
+>![Cycle 0 example](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/leave_harbour_example_2.svg)  
+> The **Entry** Function `<Finish loading>` is highlighted green. 
+> The **Exit** Function `<Start sea passage>` is highlighted red. 
+> The **Background** Function `<Issue company rules>` is highlighted blue-grey.
+
