@@ -79,7 +79,8 @@ The main window in the application is used to visualise the FRAM model rendered 
 ## FMI - FRAM Model Interpreter
 The FRAM Model Interpreter (FMI) is a software tool that can be used to interpret a FRAM model and through that determine how the described activity or task may develop. The FMI provides a realisation or interpretation of a given model in the sense that it examines the consequences of the couplings specified by the Aspects of the model’s Functions and thereby shows how an event can develop. The FMI can therefore be used to determine how the *potential* couplings defined in the model will be realised as *actual* couplings for specified conditions – an instantiation.
 
-The FMI is also offered as a stand-alone application with its own descriptive manual, available on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
+The FMI is also offered as a stand-alone application with its own descriptive manual, available on SafetySynthesis: [safetysynthesis.com](https://safetysynthesis.com/methods/fram-model-interpreter) and referenced on the Functional Resonance website: [functionalresonance.com](https://functionalresonance.com/). 
+This manual describes how to use the FMI basic version as an integrated tool within the FMV, but the above reference should be used for a more detailed description of the method and the terminology used.
 
 ### FMI control
 ![FMI controls](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/FMI_control.png)  
