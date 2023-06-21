@@ -12,7 +12,8 @@ Click on the login button ![login](https://github.com/Zerprize-Limited/FMV_Commu
 3. Alternatively, you can use an existing account with another provider without the need to create a new account or confirm your email.  
    This option will ask you to approve linking the account to the FMV application.
 
-### Sign up now User Details
+**Sign up now User Details**
+
 If you choose to create a new user account please follow these steps:
 1. Enter your email address
 2. Click **Send verification code**. This will send a code to the email address you entered as this needs to be verified as a valid email.
