@@ -6,3 +6,6 @@ Use the sidebar on the right to navigate the current structure.
 
 **The latest user manual is here:**  
 **[FRAM Model Visualiser Instructions](https://github.com/Zerprize-Limited/FMV_Community_Edition/wiki/FRAM-Model-Visualiser-Instructions)**
+
+Vidoes of presentations and demonstrations of the FMV functionality is available on YouTube:  
+[youtube.com/@zerprize_NZ](https://www.youtube.com/@zerprize_NZ)
