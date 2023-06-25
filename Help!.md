@@ -1,7 +1,7 @@
 ## I want to sign in
 FMV user accounts are self-service and not directly managed. However, please refer to the Privacy Policy if you want to confirm any of your information or request its deletion.  
 
-If you are having trouble signing in, make sure that pop-up windows are not blocked for the application web address because this will affect the login experience.  
+If you are having trouble signing in, make sure that **pop-up** windows are not blocked for the application web address because this will affect the login experience.  
 Click on the login button ![login](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/Login.png) and the Sign in window should appear with the following options:
 
 ![Sign in](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/standard/Resources/FMV_login.png)
