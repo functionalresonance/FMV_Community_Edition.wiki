@@ -10,5 +10,5 @@ Use the sidebar on the right to navigate the current structure.
 Vidoes of presentations and demonstrations of the FMV functionality is available on YouTube:  
 [youtube.com/@zerprize_NZ](https://www.youtube.com/@zerprize_NZ)
 
-**Help!**  
-Expand the Help! section on the sidebar on the right to look for help topics.  
+**Help! I want to...**  
+Expand the Help section on the sidebar on the right to look for help topics.  
