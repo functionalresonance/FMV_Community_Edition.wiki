@@ -24,3 +24,13 @@ If you choose to create a new user account please follow these steps:
 6. Enter your Contry/Region. This is the only information we ask for. We simply use it for user statistics.
 7. Click **Create**
 
+## I want to use Metadata and Equations
+Metadata and Equations are an extension to the FMI that allows for experimentation or simulation of different quantification methods. These features are currently included in a private repository that is an extension of the Community Edition, and available through a sponsorship tier.
+
+* To access the Metadata extension you first need a GitHub account. If you have not done so already, use the Sign in / Sign up buttons in the top right of the GitHub site to create an account and login.
+* If you are an existing FMV - Pro user with a paid license, then you can request access by sending an email to [Github@zerprize.com](mailto:Github@zerprize.com), stating your GitHub username.
+* For other users, on the [FMV_Community_Edition](https://github.com/Zerprize-Limited/FMV_Community_Edition) site, click the [❤️ **Sponsor**](https://github.com/sponsors/Zerprize-Limited) button  
+  * Under **Select a tier** click on Monthly  
+  * Select the tier with the banner `Sponsors will be automatically invited to a private repository.`  
+  * This will give you immediate access to the private repository.  
+  * To run the application directly, sign in to the application using your GitHub account, at [fmv.zerprize.co.nz](https://fmv.zerprize.co.nz/) or [rpet.zerprize.co.nz](https://rpet.zerprize.co.nz/) and then send us an email at [Github@zerprize.com](mailto:Github@zerprize.com), and we will upgrade your FMV user.
