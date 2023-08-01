@@ -34,3 +34,16 @@ Metadata and Equations are an extension to the FMI that allows for experimentati
   * Select the tier with the banner `Sponsors will be automatically invited to a private repository.`  
   * This will give you immediate access to the private repository.  
   * To run the application directly, sign in to the application using your GitHub account, at [fmv.zerprize.co.nz](https://fmv.zerprize.co.nz/) or [rpet.zerprize.co.nz](https://rpet.zerprize.co.nz/) and then send us an email at [Github@zerprize.com](mailto:Github@zerprize.com), and we will upgrade your FMV user.
+
+## I want to use the code and start programming
+
+We think the easiest way to do this is using the free Community Edition of Visual Studio that can be downloaded and installed from [visualstudio.microsoft.com](https://visualstudio.microsoft.com/).
+
+From Visual Studio, you can use the Git command to `Clone Repository` and enter the Repository location  `https://github.com/functionalresonance/FMV_Community_Edition.git`
+
+If you want to work on new functionality, or suggest changes to the standard application, it would be best to create your own fork so you can save your changes to your own personal repository. You can also create new branches to keep your work organised. In this case you would clone your own repository to Visual Studio, not the Functional Resonance repository above. If you would like to suggest changes or a new branch you would then create a `Pull request` that would be reviewed by a moderator before adding it to the main repository.
+
+If you would like to learn more about using Visual Studio or GitHub, they both have lots of great documentation available on their websites.
+
+As we continue to build our own documentation we will add more specific programming guidance on how to find and customise parts of the code. You can also  use the discussions forum to ask questions and make suggestions.
+
