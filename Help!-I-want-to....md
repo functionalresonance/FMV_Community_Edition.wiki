@@ -36,7 +36,7 @@ FMV is a Progressive Web App (PWA), which means you can install it on your compu
 
 If you are using an Apple Mac, the application works in the Safari browser but we still recommend using Edge for a more consistent experience. You can use the view menu in Safari to turn off the toolbar and enter full-screen mode for a similar look.
 
-After you install the app using Edge, you should be able to open model data files (.xfmv files) from your file browser directly into the application with a double-click. If it doesn't work first time, try right-click and check what options are available to you.
+After you install the app using Edge, you should be able to open model data files (.xfmv files) from your file browser directly into the application with a double-click. If it doesn't work first time, try right-click, `Open with >`, and check what options are available to you.
 
 ## I want to use Metadata and Equations
 Metadata and Equations are an extension to the FMI that allows for experimentation or simulation of different quantification methods. These features are currently included in a private repository that is an extension of the Community Edition, and available through a sponsorship tier.
