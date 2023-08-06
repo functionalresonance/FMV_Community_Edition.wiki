@@ -2,9 +2,9 @@
 FMV user accounts are self-service and not directly managed. However, please refer to the Privacy Policy if you want to confirm any of your information or request its deletion.  
 
 If you are having trouble signing in, make sure that **pop-up** windows are not blocked for the application web address because this will affect the login experience.  
-Click on the login button ![login](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/Login.png) and the Sign in window should appear with the following options:
+Click on the login button ![login](https://github.com/functionalresonance/FMV_Community_Edition/blob/standard/Resources/Login.png) and the Sign in window should appear with the following options:
 
-![Sign in](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/standard/Resources/FMV_login.png)
+![Sign in](https://github.com/functionalresonance/FMV_Community_Edition/blob/standard/Resources/FMV_login.png)
 
 1. You can create a user account specifically for the FMV application by clicking **Sign up now**
 2. After you have signed-up, the next time you can go straight to the option **Sign in with your email address**.  
@@ -23,6 +23,20 @@ If you choose to create a new user account please follow these steps:
 5. Now you can enter and confirm a password
 6. Enter your Contry/Region. This is the only information we ask for. We simply use it for user statistics.
 7. Click **Create**
+
+## I want to install the App for offline use
+FMV is a Progressive Web App (PWA), which means you can install it on your computer like an application instead of using it like a web page.
+1. Open the app in your preferred web browser.
+2. Using Edge or Chrome, there is a button in the address bar to install the App, shown in the images below.
+3. Alternatively, there should be an option to install the app listed in the browser menu.
+
+| ![Edge](https://github.com/functionalresonance/FMV_Community_Edition/blob/standard/Resources/FMV_Install_App.png) | ![Chrome](https://github.com/functionalresonance/FMV_Community_Edition/blob/standard/Resources/FMV_Install_App_C.png) |
+| --- | --- |
+| Edge | Chrome |
+
+If you are using an Apple Mac, the application works in the Safari browser but we still recommend using Edge for a more consistent experience. You can use the view menu in Safari to turn off the toolbar and enter full-screen mode for a similar look.
+
+After you install the app using Edge, you should be able to open model data files (.xfmv files) from your file browser directly into the application with a double-click. If it doesn't work first time, try right-click and check what options are available to you.
 
 ## I want to use Metadata and Equations
 Metadata and Equations are an extension to the FMI that allows for experimentation or simulation of different quantification methods. These features are currently included in a private repository that is an extension of the Community Edition, and available through a sponsorship tier.
