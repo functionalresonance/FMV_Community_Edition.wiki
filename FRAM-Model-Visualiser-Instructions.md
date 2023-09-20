@@ -8,7 +8,7 @@ The software is a Web Assembly application that runs in a users web browser and 
 
 When you first open the application as an anonymous user, a basic user interface is presented with the functionality suitable for learning and building FRAM models, or for simply viewing and presenting models created by others. In the top right of the menu bar, a login option ![login](https://github.com/Zerprize-Limited/FMV_Community_Edition/blob/master/Resources/Login.png) allows for free user registration and unlocks additional features, all of which are explained in this manual. If you have used the application previously and are trying to update to a later version, you may have to perform a Hard Reset, in Edge this is Ctrl+Shift+R but check with your specific browser.
 
-The program is free software provided under the following license. The source code, this manual and other resources are available on GitHub: [github.com/Zerprize-Limited/FMV_Community_Edition](https://github.com/Zerprize-Limited/FMV_Community_Edition) 
+The program is free software provided under the following license. The source code, this manual and other resources are available on GitHub: [github.com/FunctionalResonance/FMV_Community_Edition](https://github.com/functionalresonance/FMV_Community_Edition) 
 
     FMV - FRAM Model Visualiser
     Copyright © 2021 ZERPRIZE LIMITED
