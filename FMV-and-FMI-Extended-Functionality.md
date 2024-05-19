@@ -12,7 +12,8 @@ The extended functionality, that includes Metadata and Equations, allows for exp
   * Under **Select a tier** click on Monthly  
   * Select the tier with the banner `Sponsors will be automatically invited to a private repository.`  
   * This will give you immediate access to the private repository.  
-  * To run the application directly, sign in to the application using your GitHub account, at [fmv.zerprize.co.nz](https://fmv.zerprize.co.nz/) or [rpet.zerprize.co.nz](https://rpet.zerprize.co.nz/) and then send us an email at [Github@zerprize.com](mailto:Github@zerprize.com), and we will upgrade your FMV user.
+  * To run the application, a link will be displayed in the READ ME page of the repository. 
+  * If you have any issues you can send us an email at [Github@zerprize.com](mailto:Github@zerprize.com).
 
 The examples below use the [Leave Harbour example](https://github.com/functionalresonance/FRAM_Model_Examples/blob/main/Demonstrations/leave_harbour_example.xfmv) available for download along with other models from the GitHub repository [FRAM_Model_Examples](https://github.com/functionalresonance/FRAM_Model_Examples).
 
