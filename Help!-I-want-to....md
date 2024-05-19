@@ -47,7 +47,8 @@ Metadata and Equations are an extension to the FMI that allows for experimentati
   * Under **Select a tier** click on Monthly  
   * Select the tier with the banner `Sponsors will be automatically invited to a private repository.`  
   * This will give you immediate access to the private repository.  
-  * To run the application directly, sign in to the application using your GitHub account, at [fmv.zerprize.co.nz](https://fmv.zerprize.co.nz/) or [rpet.zerprize.co.nz](https://rpet.zerprize.co.nz/) and then send us an email at [Github@zerprize.com](mailto:Github@zerprize.com), and we will upgrade your FMV user.
+  * To run the application, a link will be displayed in the READ ME page of the repository. 
+  * If you have any issues you can send us an email at [Github@zerprize.com](mailto:Github@zerprize.com).
 
 ## I want to use the code and start programming
 
