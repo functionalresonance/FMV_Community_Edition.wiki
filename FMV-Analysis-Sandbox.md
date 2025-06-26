@@ -17,11 +17,11 @@ Here are some notes on the special Metadata Keys that can be added to further ex
 
 **Variable:** 1 or true will draw the sine wave variability symbol on the Function.
 
-**Activate:** 
+**Activate:** If this is not present an activated Function will always produce its Outputs. If this is present, the Function will only produce its Outputs if this has a value of 1 or true. If the value contains the name of an Output, then only that Output will be produced. It can name more than one Output if their names are listed with a separator.
 
-**Hold:**
+**Hold:** If this is not present an activated Function will consume all Aspects when it produces an Output. If this is present, the Function will not consume any Aspects if this has a value of 1 or true. If the value contains the name of an Aspect, then that Aspect specifically will not be consumed. More than one Aspect can be named in a delimited list.
 
-**Consume:**
+**Consume:** If this is not present an activated Function will only consume Inputs and other Aspects if it produces an Output. If this is present and the value is 1 or true, then the Function will consume all Inputs when an Output is not produced. Inputs can be consumed selectively by listing their names in the value.
 
 
 
